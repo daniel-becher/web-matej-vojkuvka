@@ -149,6 +149,7 @@ nav.menu-open{background:rgba(14,15,17,.97)}
 .card .price{color:var(--navy);font-weight:800;font-size:1.18rem}
 .card .price-block{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
 .card .price-soon{color:var(--gold-text);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--orange);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.card .price-promo{color:#C62828;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid #C62828;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .card .price-old{color:var(--muted);font-size:.84rem;font-weight:600;text-decoration:line-through;text-decoration-thickness:1px}
 .card .more{color:var(--gold-text);font-weight:700;font-size:.89rem}
 .card .more:hover{text-decoration:underline}
@@ -545,6 +546,7 @@ const DATA = {
      stav: "prodano"     = záložka Realizováno (prodeje i pronájmy)
      foto: odkaz na obrázek nebo lokální soubor ("assets/byt1.jpg").
            Prázdné ("") = zobrazí se zástupný symbol domečku.
+     akce: (volitelné) červený štítek vedle ceny, např. "Akční cena". Nepotřebuješ-li ho, řádek smaž.
      puvodniCena: (volitelné) původní cena, zobrazí se přeškrtnutá vedle nové.
                   Použij, když se nemovitost prodala výš. Jinak řádek smaž.
      Novou nemovitost přidáte zkopírováním celého bloku { ... }, vč. čárky. */
@@ -563,12 +565,13 @@ const DATA = {
         odkaz: "https://realitysnami.cz/nemovitost/prodej-bytu-31-s-vyhledem-na-karvinou-64-m%c2%b2-karvina-mizerov/"
       },
       {
-        stav: "prodej",
+        stav: "rezervovano",
         nazev: "Novostavba RD 4+kk – RD2, vzorový dům",
         lokalita: "Havířov – Životice",
         dispozice: "4+kk",
         plocha: "97 m² · pozemek 378 m²",
         cena: "7 500 000 Kč",
+        akce: "Akční cena",
         foto: "https://realitysnami.cz/wp-content/uploads/2026/09/1920x1920wm2407261155-1279f-dsc04631-hdr-3f6cda49b6-1666146465-768x512.jpg",
         odkaz: "https://realitysnami.cz/nemovitost/novostavba-rodinneho-domu-4kk-se-zahradou-havirov-zivotice/"
       },
@@ -578,7 +581,7 @@ const DATA = {
         lokalita: "Havířov – Životice",
         dispozice: "4+kk",
         plocha: "97 m² · pozemek 384 m²",
-        cena: "NEDOSTUPNÉ",
+        cena: "7 990 000 Kč",
         foto: "assets/rd1-foto.jpg",
         odkaz: "https://realitysnami.cz/nemovitost/novostavba-rodinneho-domu-4kk-se-zahradou-havirov-zivotice-rd1/"
       },
@@ -588,7 +591,7 @@ const DATA = {
         lokalita: "Havířov – Životice",
         dispozice: "4+kk",
         plocha: "97 m² · pozemek 370 m²",
-        cena: "NEDOSTUPNÉ",
+        cena: "8 390 000 Kč",
         foto: "assets/rd3-foto.jpg",
         odkaz: "https://realitysnami.cz/nemovitost/novostavba-rodinneho-domu-4kk-se-zahradou-havirov-zivotice-rd3/"
       },
@@ -984,7 +987,7 @@ function renderProps(filtr){
         ${n.lokalita ? `<span class="loc">${pinIco}${esc(n.lokalita)}</span>` : ''}
         <div class="meta"><span>${esc(n.dispozice)}</span>${n.plocha ? `<span>·</span><span>${esc(n.plocha)}</span>` : ''}</div>
         <div class="price-row">
-          <span class="price-block">${n.puvodniCena ? `<s class="price-old">${esc(n.puvodniCena)}</s>` : ''}<span class="price">${esc(n.cena)}</span>${n.stav==='pripravujeme' ? '<span class="price-soon">Brzy v nabídce</span>' : ''}</span>
+          <span class="price-block">${n.puvodniCena ? `<s class="price-old">${esc(n.puvodniCena)}</s>` : ''}<span class="price">${esc(n.cena)}</span>${n.stav==='pripravujeme' ? '<span class="price-soon">Brzy v nabídce</span>' : ''}${n.akce ? `<span class="price-promo">${esc(n.akce)}</span>` : ''}</span>
           ${n.odkaz ? `<a class="more" href="${n.odkaz}" target="_blank" rel="noopener">Detail →</a>` : ''}
         </div>
       </div>
