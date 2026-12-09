@@ -148,6 +148,7 @@ nav.menu-open{background:rgba(14,15,17,.97)}
 .card .price-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
 .card .price{color:var(--navy);font-weight:800;font-size:1.18rem}
 .card .price-block{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.card .price-soon{color:var(--gold-text);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--orange);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .card .price-old{color:var(--muted);font-size:.84rem;font-weight:600;text-decoration:line-through;text-decoration-thickness:1px}
 .card .more{color:var(--gold-text);font-weight:700;font-size:.89rem}
 .card .more:hover{text-decoration:underline}
@@ -602,7 +603,7 @@ const DATA = {
         odkaz: "https://realitysnami.cz/nemovitost/prodej-bytu-21-55-m%c2%b2-karvina-hranice/"
       },
       {
-        stav: "rezervovano",
+        stav: "prodano",
         nazev: "Moderní prodej bytu 3+1, 1. patro",
         lokalita: "Karviná – Hranice, Slovenská",
         dispozice: "3+1",
@@ -649,6 +650,16 @@ const DATA = {
         plocha: "",
         cena: "1 690 000 Kč",
         foto: "assets/brzy-v-nabidce.jpg",
+        odkaz: ""
+      },
+      {
+        stav: "pripravujeme",
+        nazev: "Dvougenerační rodinný dům se 2 garážemi",
+        lokalita: "Petřvald",
+        dispozice: "Rodinný dům",
+        plocha: "",
+        cena: "8 900 000 Kč",
+        foto: "assets/petrvald-dum-brzy.jpg",
         odkaz: ""
       },
       {
@@ -973,7 +984,7 @@ function renderProps(filtr){
         ${n.lokalita ? `<span class="loc">${pinIco}${esc(n.lokalita)}</span>` : ''}
         <div class="meta"><span>${esc(n.dispozice)}</span>${n.plocha ? `<span>·</span><span>${esc(n.plocha)}</span>` : ''}</div>
         <div class="price-row">
-          <span class="price-block">${n.puvodniCena ? `<s class="price-old">${esc(n.puvodniCena)}</s>` : ''}<span class="price">${esc(n.cena)}</span></span>
+          <span class="price-block">${n.puvodniCena ? `<s class="price-old">${esc(n.puvodniCena)}</s>` : ''}<span class="price">${esc(n.cena)}</span>${n.stav==='pripravujeme' ? '<span class="price-soon">Brzy v nabídce</span>' : ''}</span>
           ${n.odkaz ? `<a class="more" href="${n.odkaz}" target="_blank" rel="noopener">Detail →</a>` : ''}
         </div>
       </div>
