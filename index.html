@@ -92,6 +92,7 @@ nav.menu-open{background:rgba(14,15,17,.97)}
 .sec-head.center{margin-inline:auto;text-align:center}
 .sec-head h2{font-size:clamp(1.85rem,3.5vw,2.75rem);margin-bottom:16px}
 .sec-head p{color:var(--muted);font-size:1.05rem}
+.sec-head p .num{color:var(--navy);font-weight:600;white-space:nowrap}
 
 /* ================= O MNĚ ================= */
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
@@ -552,7 +553,7 @@ const DATA = {
      Novou nemovitost přidáte zkopírováním celého bloku { ... }, vč. čárky. */
   nemovitosti: {
     nadpis: "Aktuální nabídka a úspěšně prodané",
-    lead: "Dosud realizované prodeje v celkové hodnotě 22 170 800 Kč. Díky správně nastavenému prodeji se navíc podařilo klientům získat celkem 490 000 Kč navíc.",
+    lead: "Dosud realizované zakázky v celkové hodnotě 25 607 500 Kč. Díky správně nastavenému prodeji se podařilo klientům získat celkem navíc ještě 490 700 Kč!",
     seznam: [
       {
         stav: "prodej",
@@ -967,7 +968,8 @@ $('#freeText').textContent = DATA.zdarma.text;
 
 /* Nemovitosti */
 $('#propsHeading').textContent = DATA.nemovitosti.nadpis;
-$('#propsLead').textContent = DATA.nemovitosti.lead;
+/* částky v úvodním textu se zvýrazní tmavší barvou (ne tučně) */
+$('#propsLead').innerHTML = esc(DATA.nemovitosti.lead).replace(/\d{1,3}(?: \d{3})+ Kč/g, m=>'<span class="num">'+m+'</span>');
 const houseIco = '<svg width="64" height="64" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const pinIco = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.1-7-11a7 7 0 1114 0c0 5.9-7 11-7 11z" stroke="#C6A15B" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="#C6A15B" stroke-width="2"/></svg>';
 const STITKY = { prodej:['','V nabídce'], rezervovano:['res','Rezervováno'], pripravujeme:['res','Připravujeme'], prodano:['sold','Realizováno'] };
